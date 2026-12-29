@@ -52,8 +52,13 @@ def solve(data: bytes) -> bytes:
         # An empty last line is preserved: it shows up as an empty piece
         # before that final empty piece.
         lines.pop()
-    answers = [str(count_fields(line)) for line in lines]
-    return ("\n".join(answers) + "\n").encode("ascii")
+    # Build the answer incrementally: with up to 500,000 lines this avoids
+    # holding a second list of per-line strings beside the split input.
+    out = bytearray()
+    for line in lines:
+        out += str(count_fields(line)).encode("ascii")
+        out += b"\n"
+    return bytes(out)
 
 
 def main() -> int:
