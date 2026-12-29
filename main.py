@@ -68,8 +68,11 @@ def main() -> int:
     names = sorted(
         name
         for name in os.listdir(input_dir)
-        if os.path.isfile(os.path.join(input_dir, name))
+        if not name.startswith(".")
+        and os.path.isfile(os.path.join(input_dir, name))
     )
+    # The brief puts exactly one <id>.in in the input directory; prefer
+    # that suffix so a stray helper file can never be mistaken for it.
     in_names = [name for name in names if name.endswith(".in")] or names
     if not in_names:
         return 1
